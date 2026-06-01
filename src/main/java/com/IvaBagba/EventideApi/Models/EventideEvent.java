@@ -20,17 +20,23 @@ public class EventideEvent {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false)
     private String eventName;
     private String eventDesc;
 
+    @Column(nullable = false)
     private LocalDate eventDate;
+    @Column(nullable = false)
     private LocalTime eventTime;
 
+    @Column(nullable = false)
     private String eventLocation;
 
+    @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private EventStatus eventStatus;
 
+    @Column(nullable = false)
     @ElementCollection
     @Enumerated(EnumType.STRING)
     private List<CursosTags> cursosTags;

@@ -3,6 +3,7 @@ package com.IvaBagba.EventideApi.Controllers;
 
 import com.IvaBagba.EventideApi.Dto.EventDto.CreateEventDto;
 import com.IvaBagba.EventideApi.Dto.EventDto.ResponseEventDto;
+import com.IvaBagba.EventideApi.Dto.EventDto.UpdateEventDto;
 import com.IvaBagba.EventideApi.Repo.EventsRepository;
 import com.IvaBagba.EventideApi.Services.EventsService;
 import org.springframework.http.ResponseEntity;
@@ -56,7 +57,7 @@ public class EventController {
     public ResponseEntity<ResponseEventDto> updateEvento(
             @PathVariable long id,
             @PathVariable long userID,
-            @RequestBody CreateEventDto eventDto
+            @RequestBody UpdateEventDto eventDto
     ) {
         return ResponseEntity.ok(eventsService.updateEvento(id, eventDto, userID));
     }
@@ -68,7 +69,8 @@ public class EventController {
     }
 //Eliminar a un usuario de un evento
     @DeleteMapping("/{id}/register/{userID}")
-    public ResponseEntity<ResponseEventDto> unregisterFromEvento(@PathVariable long id, @PathVariable long userID) {
+    public ResponseEntity<ResponseEventDto> unregisterFromEvento
+    (@PathVariable long id, @PathVariable long userID) {
         return ResponseEntity.ok(eventsService.removeUserFromEvent(id,userID));
     }
 
